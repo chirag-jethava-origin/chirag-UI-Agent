@@ -16,14 +16,20 @@ jobs:
           set -e
           for f in .claude-plugin/marketplace.json \
                    plugins/create-new-ui/.claude-plugin/plugin.json \
+                   plugins/chiragagent/.claude-plugin/plugin.json \
                    examples/project-settings.json; do
             python3 -m json.tool "$f" > /dev/null && echo "OK  $f"
           done
-          test -f plugins/create-new-ui/skills/create-new-ui/SKILL.md
-          head -1 plugins/create-new-ui/skills/create-new-ui/SKILL.md | grep -q '^---$'
-          grep -q '^name: create-new-ui$' plugins/create-new-ui/skills/create-new-ui/SKILL.md
-          grep -q '^description: ' plugins/create-new-ui/skills/create-new-ui/SKILL.md
-          echo "OK  SKILL.md frontmatter"
+          for s in create-new-ui chiragagent; do
+            f=plugins/$s/skills/$s/SKILL.md
+            test -f "$f"
+            head -1 "$f" | grep -q '^---$'
+            grep -q "^name: $s$" "$f"
+            d=$(grep -m1 '^description: ' "$f" | cut -c14-)
+            test -n "$d"
+            [ ${#d} -le 200 ] || { echo "Description too long in $f (${#d} > 200)"; exit 1; }
+            echo "OK  $f frontmatter"
+          done
 
       - uses: actions/setup-node@v4
         with:
