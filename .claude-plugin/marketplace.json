@@ -1,6 +1,6 @@
 {
   "name": "createnewui",
-  "description": "CreateNewUI by Origin Infotech: pro-level app UI design plugin for Claude.",
+  "description": "Origin Infotech plugins for Claude: ChiragAgent (role-based UI agent) and CreateNewUI (pro-level app UI design).",
   "owner": {
     "name": "Chirag Jethva",
     "email": "chirag.jethava@origininfotech.in"
@@ -10,6 +10,11 @@
       "name": "create-new-ui",
       "source": "./plugins/create-new-ui",
       "description": "CreateNewUI: pro-level app UI from reference screenshots, one hex color (66-color Light/Dark system) and icons. 720x1600 PNG previews with versions, then a zip with animated HTML, Figma-ready SVGs and developer handoff."
+    },
+    {
+      "name": "chiragagent",
+      "source": "./plugins/chiragagent",
+      "description": "ChiragAgent: role-based UI agent for Designers and Developers. Type /ChiragAgent, pick your role, answer one question at a time, and get a planned, verified UI design or implementation."
     }
   ]
 }
