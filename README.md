@@ -1,15 +1,22 @@
-# CreateNewUI
+# chirag-UI-Agent
 
-**CreateNewUI** by Origin Infotech is a Claude plugin that designs app screens step by step, the way a senior product designer works.
+Origin Infotech's Claude plugin marketplace. It holds two plugins:
+
+| Plugin | Command | What it does |
+|---|---|---|
+| **chiragagent** | `/ChiragAgent` | Role-based agent for Designers and Developers: asks your role, guides you one question at a time, plans, builds and verifies UI designs or code. |
+| **create-new-ui** | `/create-new-ui` | CreateNewUI design pipeline: references + one hex color → 66-color system, 720 × 1600 PNG previews, then animated HTML + Figma-ready SVGs. |
+
+ChiragAgent uses CreateNewUI for design work, so installing ChiragAgent in Claude Code also installs CreateNewUI.
 
 Repository: https://github.com/chirag-jethava-origin/chirag-UI-Agent
 
 This repository is the **single source of truth**. It is a Claude plugin marketplace: every Claude account, project or machine that adds it gets the plugin from here. Edit the skill in this repository, commit, and the change reaches everyone who uses it.
 
 - Marketplace name: `createnewui`
-- Plugin: `create-new-ui`
-- Install id: `create-new-ui@createnewui`
-- Skill command: `/create-new-ui`
+- Plugins: `chiragagent`, `create-new-ui`
+- Install ids: `chiragagent@createnewui`, `create-new-ui@createnewui`
+- Commands: `/ChiragAgent`, `/create-new-ui`
 
 ---
 
@@ -21,8 +28,8 @@ This repository is the **single source of truth**. It is a Claude plugin marketp
    ```
    chirag-jethava-origin/chirag-UI-Agent
    ```
-4. Open the **Discover** tab, find **create-new-ui**, and click **Add**.
-5. Start a new chat and type `/create-new-ui`.
+4. Open the **Discover** tab and click **Add** on **chiragagent** and on **create-new-ui**.
+5. Start a new chat and type `/ChiragAgent` (or `/create-new-ui` for the design pipeline alone).
 
 If you uploaded `create-new-ui.plugin` by hand before, remove that copy first so the skill isn't loaded twice.
 
@@ -30,13 +37,13 @@ If you uploaded `create-new-ui.plugin` by hand before, remove that copy first so
 
 ```bash
 claude plugin marketplace add chirag-jethava-origin/chirag-UI-Agent
-claude plugin install create-new-ui@createnewui
+claude plugin install chiragagent@createnewui
 ```
 
-Or in one step inside a session:
+(CreateNewUI is installed with it as a dependency.) Or in one step inside a session:
 
 ```
-/plugin install create-new-ui --marketplace chirag-jethava-origin/chirag-UI-Agent
+/plugin install chiragagent --marketplace chirag-jethava-origin/chirag-UI-Agent
 ```
 
 Then turn on auto-update once: run `/plugin`, open **Marketplaces**, select **createnewui**, and turn on **auto-update**.
@@ -54,15 +61,16 @@ Copy [`examples/project-settings.json`](examples/project-settings.json) into the
     }
   },
   "enabledPlugins": {
-    "create-new-ui@createnewui": true
+    "create-new-ui@createnewui": true,
+    "chiragagent@createnewui": true
   }
 }
 ```
 
-When a teammate opens the project in Claude Code and trusts the folder, the marketplace is registered with auto-update on. Each teammate installs the plugin once:
+When a teammate opens the project in Claude Code and trusts the folder, the marketplace is registered with auto-update on. Each teammate installs the plugins once:
 
 ```bash
-claude plugin install create-new-ui@createnewui --scope project
+claude plugin install chiragagent@createnewui --scope project
 ```
 
 ## 4. Add it for a whole company (Team / Enterprise)
@@ -73,14 +81,16 @@ An Owner can put the same two keys in **Organization settings > Claude Code > Ma
 
 ## How updates work
 
-1. Edit the skill on GitHub: `plugins/create-new-ui/skills/create-new-ui/SKILL.md` (or `references/pro-design-standards.md`).
+1. Edit a skill on GitHub:
+   - ChiragAgent: `plugins/chiragagent/skills/chiragagent/SKILL.md` and its `references/`
+   - CreateNewUI: `plugins/create-new-ui/skills/create-new-ui/SKILL.md` and `references/pro-design-standards.md`
 2. Commit to `main`. The **Validate plugin** check runs on every push.
 3. Everyone who added the marketplace gets the new version:
    - **Claude Code with auto-update on**: in the background, at the next session start.
    - **Claude Code without auto-update**: when they run `/plugin marketplace update createnewui`.
    - **claude.ai / desktop**: when Claude refreshes the marketplace. If a change doesn't show up, open the marketplace on the Plugins page and refresh or update it.
 
-`plugin.json` deliberately has **no `version`** field. That way every commit counts as a new version, so you never have to bump a number. If you ever want controlled releases instead, add `"version": "1.0.0"` to `plugin.json` and raise it on each release; users then get updates only when the number changes.
+Neither `plugin.json` has a **`version`** field, on purpose. That way every commit counts as a new version, so you never have to bump a number. If you ever want controlled releases instead, add `"version": "1.0.0"` to `plugin.json` and raise it on each release; users then get updates only when the number changes.
 
 ## Repository layout
 
@@ -89,7 +99,12 @@ chirag-UI-Agent/
 ├── .claude-plugin/
 │   └── marketplace.json          # marketplace catalog (name: createnewui)
 ├── plugins/
-│   └── create-new-ui/            # the plugin
+│   ├── chiragagent/              # ChiragAgent plugin (depends on create-new-ui)
+│   │   ├── .claude-plugin/plugin.json, icon.png
+│   │   └── skills/chiragagent/
+│   │       ├── SKILL.md
+│   │       └── references/ designer-workflow.md, developer-workflow.md, quality-standards.md
+│   └── create-new-ui/            # CreateNewUI plugin
 │       ├── .claude-plugin/plugin.json, icon.png
 │       ├── skills/create-new-ui/
 │       │   ├── SKILL.md          # the skill — edit this to update everyone
@@ -105,7 +120,7 @@ chirag-UI-Agent/
 
 ## Security
 
-See [SECURITY.md](SECURITY.md). The plugin is instruction-only: no hooks, scripts, MCP servers or secrets.
+See [SECURITY.md](SECURITY.md). Both plugins are instruction-only: no hooks, scripts, MCP servers or secrets.
 
 ## License
 

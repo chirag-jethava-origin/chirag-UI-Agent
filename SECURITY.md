@@ -6,7 +6,7 @@ This repository is a Claude plugin marketplace. Only the latest commit on `main`
 
 ## What this plugin can do
 
-CreateNewUI contains **instructions only** (Markdown skill files). It has:
+Both plugins (ChiragAgent and CreateNewUI) contain **instructions only** (Markdown skill files). It has:
 
 - no hooks, scripts or executables,
 - no MCP servers or network calls of its own,
