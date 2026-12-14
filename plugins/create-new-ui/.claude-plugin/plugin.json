@@ -1,0 +1,24 @@
+{
+  "name": "create-new-ui",
+  "description": "CreateNewUI: pro-level app UI from reference screenshots, one hex color (66-color Light/Dark system) and icons. 720x1600 PNG previews with versions, then a zip with animated HTML, Figma-ready SVGs and developer handoff.",
+  "author": {
+    "name": "Chirag Jethva",
+    "email": "chirag.jethava@origininfotech.in",
+    "url": "https://github.com/chirag-jethava-origin"
+  },
+  "keywords": [
+    "createnewui",
+    "create-new-ui",
+    "ui",
+    "ux",
+    "design",
+    "android",
+    "figma",
+    "svg",
+    "design-system"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/chirag-jethava-origin/chirag-UI-Agent",
+  "repository": "https://github.com/chirag-jethava-origin/chirag-UI-Agent",
+  "icon": ".claude-plugin/icon.png"
+}
