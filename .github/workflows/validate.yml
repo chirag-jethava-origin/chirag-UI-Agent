@@ -1,0 +1,33 @@
+name: Validate plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check files and JSON
+        run: |
+          set -e
+          for f in .claude-plugin/marketplace.json \
+                   plugins/create-new-ui/.claude-plugin/plugin.json \
+                   examples/project-settings.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "OK  $f"
+          done
+          test -f plugins/create-new-ui/skills/create-new-ui/SKILL.md
+          head -1 plugins/create-new-ui/skills/create-new-ui/SKILL.md | grep -q '^---$'
+          grep -q '^name: create-new-ui$' plugins/create-new-ui/skills/create-new-ui/SKILL.md
+          grep -q '^description: ' plugins/create-new-ui/skills/create-new-ui/SKILL.md
+          echo "OK  SKILL.md frontmatter"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate with Claude Code
+        run: npx -y @anthropic-ai/claude-code plugin validate .
