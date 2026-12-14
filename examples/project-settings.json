@@ -9,6 +9,7 @@
     }
   },
   "enabledPlugins": {
-    "create-new-ui@createnewui": true
+    "create-new-ui@createnewui": true,
+    "chiragagent@createnewui": true
   }
 }
