@@ -1,0 +1,15 @@
+{
+  "name": "createnewui",
+  "description": "CreateNewUI by Origin Infotech: pro-level app UI design plugin for Claude.",
+  "owner": {
+    "name": "Chirag Jethva",
+    "email": "chirag.jethava@origininfotech.in"
+  },
+  "plugins": [
+    {
+      "name": "create-new-ui",
+      "source": "./plugins/create-new-ui",
+      "description": "CreateNewUI: pro-level app UI from reference screenshots, one hex color (66-color Light/Dark system) and icons. 720x1600 PNG previews with versions, then a zip with animated HTML, Figma-ready SVGs and developer handoff."
+    }
+  ]
+}
