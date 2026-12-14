@@ -1,0 +1,27 @@
+{
+  "name": "chiragagent",
+  "description": "ChiragAgent: role-based UI agent for Designers and Developers. Type /ChiragAgent, pick your role, answer one question at a time, and get a planned, verified UI design or implementation.",
+  "author": {
+    "name": "Chirag Jethva",
+    "email": "chirag.jethava@origininfotech.in",
+    "url": "https://github.com/chirag-jethava-origin"
+  },
+  "homepage": "https://github.com/chirag-jethava-origin/chirag-UI-Agent",
+  "repository": "https://github.com/chirag-jethava-origin/chirag-UI-Agent",
+  "license": "MIT",
+  "keywords": [
+    "chiragagent",
+    "agent",
+    "designer",
+    "developer",
+    "ui",
+    "ux",
+    "android",
+    "jetpack-compose",
+    "figma"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "dependencies": [
+    "create-new-ui"
+  ]
+}
