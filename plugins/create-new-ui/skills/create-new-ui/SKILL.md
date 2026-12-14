@@ -1,6 +1,6 @@
 ---
 name: create-new-ui
-description: CreateNewUI - build a new app or web UI from reference screenshots, one theme color and an icon style. Use when the user says CreateNewUI, /create-new-ui, create new UI, new UI, or wants a UI from reference images.
+description: CreateNewUI - build a new app UI from reference screenshots, one theme color and an icon style. Use when the user says CreateNewUI, /create-new-ui, create new UI or new UI.
 ---
 
 # CreateNewUI — New UI from references, theme, icons and ideas
@@ -59,6 +59,8 @@ Ask for only one hex — never ask for extra colors.
 **Question 3 — Ideas you like (optional)** (send alone):
 "Ideas you like (optional): Is there an app, theme or idea you want your UI to feel like? Add a name, link, image or a few words. Or say skip."
 → Wait for the reply. After it (or "skip"), start generating (Step 2 onward) without asking anything more, except the follow-up below if truly needed.
+
+When ChiragAgent (or the user) has already collected these answers earlier in the chat, do not ask them again — use them and go straight to Step 2.
 
 If the user already answered a question earlier in the chat (e.g. uploaded screenshots together with /create-new-ui), skip that question and move to the next one.
 
