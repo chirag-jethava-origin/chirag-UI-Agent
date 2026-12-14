@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "createnewui": {
+      "source": {
+        "source": "github",
+        "repo": "chirag-jethava-origin/chirag-UI-Agent"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "create-new-ui@createnewui": true
+  }
+}
